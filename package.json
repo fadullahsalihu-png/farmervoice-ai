@@ -1,0 +1,28 @@
+{
+  "name": "farmervoice-ai",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "check": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fadullahsalihu-png/farmervoice-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/fadullahsalihu-png/farmervoice-ai/issues"
+  },
+  "homepage": "https://github.com/fadullahsalihu-png/farmervoice-ai#readme",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "leaflet": "1.9"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

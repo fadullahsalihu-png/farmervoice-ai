@@ -1,0 +1,108 @@
+{
+  "healthy": {
+    "id": "healthy",
+    "label_en": "Healthy-looking leaf",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "The leaf looks healthy.",
+      "Keep caring for your farm.",
+      "Check the leaves regularly."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "early_blight": {
+    "id": "early_blight",
+    "label_en": "Possible early blight",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "Brown spots with rings on the leaf.",
+      "Remove infected leaves and burn or bury them away from the farm.",
+      "Water the base of the plant, not the leaves.",
+      "Leave space between plants for air.",
+      "If it spreads, ask an agriculture expert for the right treatment."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "late_blight": {
+    "id": "late_blight",
+    "label_en": "Possible late blight",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "Dark, water-soaked patches that spread fast in cool, damp weather.",
+      "Remove badly infected plants and burn or bury them; do not compost them.",
+      "Avoid watering the leaves.",
+      "Contact an agriculture expert quickly."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "septoria": {
+    "id": "septoria",
+    "label_en": "Possible Septoria leaf spot",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "Many small brown spots with grey centres.",
+      "Remove infected leaves.",
+      "Do not touch plants when wet.",
+      "Plant a different crop here next season.",
+      "If it spreads, ask an agriculture expert."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "leaf_miner": {
+    "id": "leaf_miner",
+    "label_en": "Possible leaf miner",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "Winding tunnels inside the leaf made by Tuta absoluta larvae.",
+      "Pick and destroy affected leaves away from the farm.",
+      "Check the fruits.",
+      "Ask an agriculture expert for the right treatment."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "yellow_curl": {
+    "id": "yellow_curl",
+    "label_en": "Possible yellow leaf curl",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "Curled, yellowing leaves, spread by whiteflies.",
+      "Remove badly infected plants early.",
+      "Watch for whiteflies.",
+      "Ask an agriculture expert."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "not_a_leaf": {
+    "id": "not_a_leaf",
+    "label_en": "This is not a tomato leaf. Please photograph a tomato leaf.",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": ["This is not a tomato leaf. Please photograph a tomato leaf."],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  },
+  "not_sure": {
+    "id": "not_sure",
+    "label_en": "I am not sure. Do not use any chemical on a guess. Show the leaf to an agriculture expert, or take another photo in good light.",
+    "label_ha": "TODO-HA-REVIEW",
+    "steps_en": [
+      "I am not sure. Do not use any chemical on a guess.",
+      "Show the leaf to an agriculture expert, or take another photo in good light."
+    ],
+    "steps_ha": ["TODO-HA-REVIEW"],
+    "safety_en": "Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.",
+    "safety_ha": "TODO-HA-REVIEW"
+  }
+}

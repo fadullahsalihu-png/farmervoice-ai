@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none';">
+  <title>Developer model evaluation — FarmerVoice AI</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/tf.min.js"></script>
+  <script type="module" src="js/evaluate.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Developer model evaluation</h1>
+    <p>For developers only. Results depend on the held-out photos in <code>test-images/</code> and <code>test-manifest.json</code>.</p>
+    <button id="run-evaluation" class="button primary" type="button">Run evaluation</button>
+    <button id="download-csv" class="button secondary" type="button" disabled>Download CSV</button>
+    <p id="evaluation-status" role="status" aria-live="polite"></p>
+    <dl id="evaluation-summary"></dl>
+    <div class="table-wrap">
+      <table id="confusion-table">
+        <caption>Per-class confusion table</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

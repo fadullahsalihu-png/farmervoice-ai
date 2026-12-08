@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d5b3b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'self' https://*.supabase.co; media-src 'self'; object-src 'none'; base-uri 'none'; worker-src 'self';">
+  <title>FarmerVoice AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script defer src="js/tf-bootstrap.js"></script>
+  <script defer src="vendor/tf.min.js"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" data-route="home">
+      <img src="icons/icon.svg" alt="" width="42" height="42">
+      <span data-i18n="appName">FarmerVoice AI</span>
+    </a>
+    <div class="top-actions">
+      <span id="connection-status" class="status" role="status" aria-live="polite"></span>
+      <label class="language-control">
+        <span data-i18n="language">Language</span>
+        <select id="language-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ha">Hausa</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div id="update-banner" class="notice update-banner" hidden role="status">
+    <span data-i18n="updateAvailable">A new version is available.</span>
+    <button id="reload-button" class="button button-small" type="button" data-i18n="reload">Reload</button>
+  </div>
+  <div id="model-status" class="notice" role="status" aria-live="polite" hidden></div>
+  <div id="app-message" class="notice" role="status" aria-live="polite" hidden></div>
+
+  <main id="main">
+    <section class="view active" data-view="home" aria-labelledby="home-title">
+      <div class="hero">
+        <img src="icons/icon.svg" alt="" width="100" height="100">
+        <h1 id="home-title" data-i18n="welcome">A crop doctor for tomato leaves</h1>
+        <p data-i18n="workingPrinciple">The photo is resized to 224 × 224 pixels, analysed on this device, and compared with learned leaf patterns.</p>
+        <p class="privacy-note" data-i18n="privacy">Photos are processed on this device and are never saved. Reports and location are optional.</p>
+        <button id="welcome-audio" class="button secondary" type="button" data-i18n="welcomeAudio">Play welcome audio</button>
+      </div>
+      <div class="home-actions">
+        <button class="home-button primary" type="button" data-action="camera">
+          <span class="button-icon" aria-hidden="true">📷</span><span data-i18n="takePhoto">Take photo</span>
+        </button>
+        <button class="home-button" type="button" data-action="choose">
+          <span class="button-icon" aria-hidden="true">🖼</span><span data-i18n="choosePhoto">Choose photo</span>
+        </button>
+        <button class="home-button" type="button" data-route="map">
+          <span class="button-icon" aria-hidden="true">🗺</span><span data-i18n="communityMap">Community map</span>
+        </button>
+        <button class="home-button" type="button" data-route="history">
+          <span class="button-icon" aria-hidden="true">📋</span><span data-i18n="history">History</span>
+        </button>
+        <button class="home-button" type="button" data-route="settings">
+          <span class="button-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Settings</span>
+        </button>
+        <button class="home-button" type="button" data-route="about">
+          <span class="button-icon" aria-hidden="true">ℹ</span><span data-i18n="about">About and safety</span>
+        </button>
+      </div>
+      <button id="install-button" class="button secondary install-button" type="button" hidden data-i18n="install">Install app</button>
+    </section>
+
+    <section class="view" data-view="diagnose" aria-labelledby="diagnose-title" hidden>
+      <h1 id="diagnose-title" data-i18n="diagnose">Check a tomato leaf</h1>
+      <p data-i18n="pickImage">Take or choose a clear photo of one tomato leaf.</p>
+      <button id="photo-tips-audio" class="button secondary" type="button" data-i18n="photoTipsAudio">Play photo tips</button>
+      <div class="photo-actions">
+        <button class="button secondary" type="button" data-action="camera" data-i18n="takePhoto">Take photo</button>
+        <button class="button secondary" type="button" data-action="choose" data-i18n="choosePhoto">Choose photo</button>
+      </div>
+      <input id="photo-input" class="visually-hidden" type="file" accept="image/*" capture="environment" aria-label="Choose a leaf photo">
+      <img id="photo-preview" class="photo-preview" alt="" hidden>
+      <p id="photo-name" class="muted"></p>
+      <button id="diagnose-button" class="button primary" type="button" disabled data-i18n="runDiagnosis">Check leaf</button>
+      <p id="diagnose-status" role="status" aria-live="polite"></p>
+      <section id="result-card" class="result-card" aria-live="polite" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-confidence"></p>
+        <p id="result-timing" class="timing"></p>
+        <ol id="result-steps"></ol>
+        <p id="result-safety" class="safety"></p>
+        <p class="expert-note" data-i18n="confirmExpert">Always confirm with an agriculture expert.</p>
+        <div class="button-row">
+          <button id="audio-play" class="button secondary" type="button" data-i18n="play">Play advice</button>
+          <button id="audio-stop" class="button secondary" type="button" data-i18n="stop">Stop audio</button>
+        </div>
+        <p id="audio-status" role="status" aria-live="polite"></p>
+        <button id="report-button" class="button primary" type="button" data-i18n="warnNeighbours">Warn my neighbours</button>
+        <label class="honeypot" aria-hidden="true">Website<input id="report-honeypot" type="text" tabindex="-1" autocomplete="off"></label>
+      </section>
+      <button class="button secondary" type="button" data-route="home" data-i18n="home">Home</button>
+      <button class="button secondary new-farmer" type="button" data-action="new-farmer" data-i18n="newFarmer">New farmer</button>
+    </section>
+
+    <section class="view" data-view="map" aria-labelledby="map-title" hidden>
+      <h1 id="map-title" data-i18n="communityMap">Community map</h1>
+      <p id="map-message" class="notice" role="status"></p>
+      <div id="map" class="map" role="application" aria-label="Community reports map"></div>
+      <ul id="map-list" class="report-list"></ul>
+      <button class="button secondary" type="button" data-route="home" data-i18n="home">Home</button>
+    </section>
+
+    <section class="view" data-view="history" aria-labelledby="history-title" hidden>
+      <h1 id="history-title" data-i18n="history">History</h1>
+      <p data-i18n="privacy">Photos are processed on this device and are never saved. Reports and location are optional.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <button id="clear-history" class="button secondary" type="button" data-i18n="clearHistory">Clear history</button>
+      <button class="button secondary" type="button" data-route="home" data-i18n="home">Home</button>
+    </section>
+
+    <section class="view" data-view="settings" aria-labelledby="settings-title" hidden>
+      <h1 id="settings-title" data-i18n="settings">Settings</h1>
+      <label class="setting-row"><span data-i18n="autoPlay">Play advice automatically</span><input id="auto-play" type="checkbox"></label>
+      <label class="setting-row"><span data-i18n="threshold">Confidence threshold</span><input id="threshold-input" type="range" min="0.5" max="0.95" step="0.05"></label>
+      <output id="threshold-value" for="threshold-input"></output>
+      <button id="install-button-settings" class="button secondary" type="button" hidden data-i18n="install">Install app</button>
+      <button class="button secondary" type="button" data-route="home" data-i18n="home">Home</button>
+    </section>
+
+    <section class="view" data-view="about" aria-labelledby="about-title" hidden>
+      <h1 id="about-title" data-i18n="about">About and safety</h1>
+      <p data-i18n="aboutText">FarmerVoice AI checks tomato leaf photos using an on-device model and provides reviewed advice.</p>
+      <p data-i18n="limits">It can be wrong and cannot replace an agriculture expert.</p>
+      <p data-i18n="privacy">Photos are processed on this device and are never saved. Reports and location are optional.</p>
+      <p class="safety" data-i18n="safety">Before using any chemical, read the label, wear gloves and a mask, keep children away. If unsure, ask an agriculture expert.</p>
+      <p data-i18n="confirmExpert">Always confirm with an agriculture expert.</p>
+      <button id="safety-audio" class="button secondary" type="button" data-i18n="safetyAudio">Play safety advice</button>
+      <button id="explainer-button" class="button secondary" type="button" hidden data-i18n="explainer">Ask more (needs internet)</button>
+      <p id="explainer-answer" role="status"></p>
+      <button class="button secondary" type="button" data-route="home" data-i18n="home">Home</button>
+    </section>
+  </main>
+
+  <footer>
+    <button class="button new-farmer-footer" type="button" data-action="new-farmer" data-i18n="newFarmer">New farmer</button>
+  </footer>
+  <dialog id="report-dialog">
+    <form method="dialog" class="dialog-content">
+      <h2 data-i18n="warnNeighbours">Warn my neighbours</h2>
+      <p data-i18n="reportConsent">Share this likely condition and an approximate location with nearby farmers?</p>
+      <button id="share-location" class="button primary" type="button" data-i18n="shareLocation">Share approximate location</button>
+      <button id="skip-location" class="button secondary" type="button" data-i18n="skipLocation">Skip location</button>
+      <button class="button secondary" type="submit" data-i18n="cancel">Cancel</button>
+    </form>
+  </dialog>
+</body>
+</html>

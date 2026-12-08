@@ -1,0 +1,30 @@
+{
+  "threshold": 0.8,
+  "modelPath": "model/model.json",
+  "labelMap": {},
+  "audioMap": {
+    "welcome": "c01",
+    "photo_tips": "c02",
+    "not_sure": "c03",
+    "not_a_leaf": "c04",
+    "healthy": "c05",
+    "early_blight": "c06",
+    "late_blight": "c07",
+    "septoria": "c08",
+    "leaf_miner": "c09",
+    "yellow_curl": "c10",
+    "report_sent": "c11",
+    "safety": "c12"
+  },
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "explainerUrl": "",
+  "mapCenter": [12.0022, 8.592],
+  "regionBounds": {
+    "latMin": 10,
+    "latMax": 13.5,
+    "lngMin": 7,
+    "lngMax": 10
+  },
+  "reportMinIntervalSeconds": 30
+}
