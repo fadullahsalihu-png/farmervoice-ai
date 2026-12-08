@@ -30,6 +30,8 @@ Place the corresponding recordings under `audio/ha/` and `audio/en/`:
 
 Missing clips are handled without interrupting the advice flow. Text is still shown and the user is told when audio is unavailable. Hausa fields in `advice.json` and `i18n.json` are placeholders and must be replaced with human-written, reviewed Hausa before presenting them as translations.
 
+If model or audio files are added after a device has installed the service worker, increment `CACHE_VERSION` in `sw.js`, redeploy, and reopen the app online so the new optional files are cached for airplane mode.
+
 ## Checks and tests
 
 - `npm run check` validates the repository, JSON, translations, known model mappings, service-worker precache files, authored-source restrictions, and focused helper assertions.
