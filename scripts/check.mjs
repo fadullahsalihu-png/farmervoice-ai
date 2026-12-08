@@ -78,6 +78,28 @@ if (parsedJson.has("i18n.json")) {
 
 const config = parsedJson.get("config.json");
 const advice = parsedJson.get("advice.json");
+const schemaPath = path.join(root, "supabase/schema.sql");
+if (fs.existsSync(schemaPath)) {
+  const schema = fs.readFileSync(schemaPath, "utf8");
+  if (/GRANT\s+[^;]*\bINSERT\b[^;]*\bTO\s+anon\b/i.test(schema)
+    || /CREATE\s+POLICY\b[^;]*\bFOR\s+INSERT\b[^;]*\bTO\s+anon\b/i.test(schema)
+    || /WITH\s+CHECK\s*\(\s*true\s*\)/i.test(schema)) {
+    fail("Supabase schema must not grant unchecked direct INSERT to anon");
+  } else if (/REVOKE\s+INSERT\b[^;]*\bFROM\s+anon\b/i.test(schema)) {
+    pass("Anonymous direct report inserts are disabled");
+  } else {
+    fail("Supabase schema must explicitly revoke anonymous INSERT");
+  }
+}
+const reportsPath = path.join(root, "js/reports.js");
+if (fs.existsSync(reportsPath)) {
+  const reportsSource = fs.readFileSync(reportsPath, "utf8");
+  if (/method:\s*["']POST["']/i.test(reportsSource)) {
+    fail("Static client must not POST queued community reports directly to Supabase");
+  } else {
+    pass("Static client does not submit reports directly to Supabase");
+  }
+}
 if (config && advice && fs.existsSync(path.join(root, "model/metadata.json"))) {
   const metadata = JSON.parse(fs.readFileSync(path.join(root, "model/metadata.json"), "utf8"));
   const labels = metadata.labels || metadata.class_labels;

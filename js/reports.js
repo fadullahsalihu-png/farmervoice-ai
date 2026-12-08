@@ -46,36 +46,11 @@ export async function submitReport({ condition, confidence, lat, lng, demo, phot
 }
 
 export async function syncQueuedReports(config) {
-  if (!navigator.onLine || !config.supabaseUrl || !config.supabaseAnonKey) return { sent: 0, pending: (await getQueuedReports()).length };
   const queue = await getQueuedReports();
-  let sent = 0;
-  for (const queued of queue) {
-    const payload = validateReport(queued, config.regionBounds);
-    if (!payload || typeof queued.created_at !== "string" || queued.created_at.length > 50
-      || !Number.isFinite(Date.parse(queued.created_at))) {
-      console.error("Discarding invalid queued report.");
-      await removeQueuedReport(queued.id);
-      continue;
-    }
-    const endpoint = new URL("/rest/v1/reports", config.supabaseUrl);
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: config.supabaseAnonKey,
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store"
-    });
-    if (!response.ok) {
-      console.warn("Community report sync failed.", response.status);
-      break;
-    }
-    await removeQueuedReport(queued.id);
-    sent += 1;
+  if (!navigator.onLine || !config.supabaseUrl || !config.supabaseAnonKey) {
+    return { sent: 0, pending: queue.length, reason: "not-configured" };
   }
-  return { sent, pending: Math.max(0, queue.length - sent) };
+  return { sent: 0, pending: queue.length, reason: "secure-sync-unavailable" };
 }
 
 export async function fetchRecentReports(config) {

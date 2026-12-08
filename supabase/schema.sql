@@ -21,14 +21,9 @@ CREATE TABLE IF NOT EXISTS public.reports (
 ALTER TABLE public.reports ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON TABLE public.reports FROM anon;
-GRANT SELECT, INSERT ON TABLE public.reports TO anon;
+GRANT SELECT ON TABLE public.reports TO anon;
 
 DROP POLICY IF EXISTS "Anon can insert valid reports" ON public.reports;
-CREATE POLICY "Anon can insert valid reports"
-  ON public.reports
-  FOR INSERT
-  TO anon
-  WITH CHECK (true);
 
 DROP POLICY IF EXISTS "Anon can read recent reports" ON public.reports;
 CREATE POLICY "Anon can read recent reports"
@@ -37,4 +32,4 @@ CREATE POLICY "Anon can read recent reports"
   TO anon
   USING (created_at >= now() - interval '14 days');
 
-REVOKE UPDATE, DELETE ON TABLE public.reports FROM anon;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLE public.reports FROM anon;

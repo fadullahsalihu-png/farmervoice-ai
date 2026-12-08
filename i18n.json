@@ -29,7 +29,7 @@
     "reportConsent": "Share this likely condition and an approximate location with nearby farmers?",
     "shareLocation": "Share approximate location",
     "skipLocation": "Skip location",
-    "reportQueued": "Report saved to send when online.",
+    "reportQueued": "Report saved on this device. Secure community sync is not configured yet.",
     "reportFailed": "The report could not be saved.",
     "reportInvalid": "This report could not be validated.",
     "mapOffline": "Map tiles need internet. Showing saved reports.",

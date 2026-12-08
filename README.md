@@ -42,11 +42,12 @@ If model or audio files are added after a device has installed the service worke
 ## Supabase setup (optional)
 
 1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
-2. Copy the project URL and public anon key into the empty `supabaseUrl` and `supabaseAnonKey` values in `config.json`. Keep Row Level Security enabled; never put a service-role key in the client.
-3. The app allows HTTPS requests only to `*.supabase.co` under its Content Security Policy. The optional explainer URL must be an HTTPS endpoint on the same origin as the configured Supabase project.
-4. Reports include only a whitelisted condition, confidence, optional location rounded to two decimals, creation time, and the demo flag. No image, name, or phone number is uploaded. A report without location is allowed.
+2. The schema deliberately grants the anonymous role read access to recent reports only; anonymous inserts are disabled. The app queues reports locally and clearly reports that cloud sync is unavailable.
+3. Before enabling report submission, implement and deploy a protected server-side endpoint (such as an authenticated Supabase Edge Function) that validates every field and enforces server-side abuse controls. Do not restore direct anonymous table inserts or put a service-role key in this static client. The current app does not call such an endpoint.
+4. The app allows HTTPS requests only to `*.supabase.co` under its Content Security Policy. The optional explainer URL must be an HTTPS endpoint on the same origin as the configured Supabase project.
+5. Reports include only a whitelisted condition, confidence, optional location rounded to two decimals, creation time, and the demo flag. No image, name, or phone number is uploaded. A report without location is allowed.
 
-The schema constrains conditions, confidence, and coordinates, and RLS limits anonymous reads to reports from the last 14 days while allowing checked inserts only. The client also throttles submissions and uses a honeypot, but an anonymous public key cannot prove a client-side throttle was followed: a determined caller can automate inserts within database constraints. Add server-side rate limiting or an authenticated edge function before using this beyond a controlled demo.
+The schema constrains conditions, confidence, and coordinates, and RLS limits anonymous reads to reports from the last 14 days. The database revokes anonymous INSERT, UPDATE, and DELETE privileges. Client-side throttling and the honeypot are only supplemental checks; server-side validation and rate limiting remain prerequisites before queued reports can sync.
 
 ## GitHub Pages deployment
 
